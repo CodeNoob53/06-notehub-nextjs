@@ -9,7 +9,7 @@ NoteHub — застосунок для зберігання, створення
 - `/notes` — список нотаток із пошуком, пагінацією та створенням нової нотатки;
 - `/notes/[id]` — сторінка з деталями однієї нотатки.
 
-Сторінки `/notes` і `/notes/[id]` рендеряться на сервері: дані попередньо завантажуються через TanStack Query (`prefetchQuery`), а кеш гідратується на клієнті (`HydrationBoundary`). Клієнтська логіка — у `app/notes/Notes.client.tsx` та `app/notes/NoteDetails.client.tsx`.
+Сторінки `/notes` і `/notes/[id]` рендеряться на сервері: дані попередньо завантажуються через TanStack Query (`prefetchQuery`), а кеш гідратується на клієнті (`HydrationBoundary`). Клієнтська логіка — у `app/notes/Notes.client.tsx` та `app/notes/[id]/NoteDetails.client.tsx`.
 
 ## Запуск
 
