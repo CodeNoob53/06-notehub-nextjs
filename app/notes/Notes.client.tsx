@@ -20,7 +20,7 @@ export default function NotesClient() {
   const [page, setPage] = useState(1);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const { data, isLoading, isSuccess } = useQuery({
+  const { data, isLoading, isSuccess, isError, error } = useQuery({
     queryKey: ['notes', search, page],
     queryFn: () => fetchNotes({ page, search }),
     placeholderData: keepPreviousData,
@@ -48,6 +48,12 @@ export default function NotesClient() {
 
   const openModal = () => setIsModalOpen(true);
   const closeModal = () => setIsModalOpen(false);
+
+  // Let app/notes/error.tsx render the failure. The error is thrown on the
+  // client, so its message survives in production builds too.
+  if (isError) {
+    throw error;
+  }
 
   return (
     <div className={css.app}>
