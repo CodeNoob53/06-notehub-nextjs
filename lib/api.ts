@@ -46,3 +46,9 @@ export async function deleteNote(noteId: Note['id']): Promise<Note> {
 
   return response.data;
 }
+
+export async function fetchNoteById(noteId: Note['id']): Promise<Note> {
+  const response = await api.get<Note>(`/notes/${noteId}`);
+
+  return response.data;
+}
